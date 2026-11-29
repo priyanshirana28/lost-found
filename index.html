@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPU Campus Lost & Found | Secure Portal</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            top: 0 !important;
+        }
+
+        /* Hide default Google Translate top bar */
+        .goog-te-banner-frame.skiptranslate, 
+        .goog-te-gadget-icon,
+        #goog-gt-tt {
+            display: none !important;
+        }
+        .skiptranslate {
+            display: none !important;
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        /* Custom Language Selector */
+        .lang-select {
+            padding: 0.55rem 0.9rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background-color: var(--bg-color);
+            color: var(--primary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .lang-select:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 2rem auto 1rem;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Map Section */
+        .map-wrapper {
+            max-width: 1200px;
+            margin: 0 auto 1.5rem;
+            padding: 0 2rem;
+        }
+
+        .map-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .map-header {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border: none;
+        }
+
+        /* Search & Filter Toolbar */
+        .toolbar {
+            max-width: 1200px;
+            margin: 0 auto 1.5rem;
+            padding: 0 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            outline: none;
+            background: var(--card-bg);
+        }
+
+        .search-box:focus {
+            border-color: var(--accent);
+        }
+
+        .filter-select {
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            outline: none;
+            background: var(--card-bg);
+            cursor: pointer;
+        }
+
+        /* Grid Layout for Items */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background-color: #f1f5f9;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .badge.lost {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge.found {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .badge.category {
+            background-color: #f1f5f9;
+            color: var(--text-light);
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.4rem;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .contact-info {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+        }
+
+        .full-width {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hidden Google Translate Container -->
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <!-- Navbar -->
+    <header>
+        <div class="nav-container">
+            <div class="logo notranslate">LPU <span>Lost & Found</span></div>
+            <div class="nav-right">
+                <!-- Clean Language Dropdown -->
+                <select id="languageSelector" class="lang-select notranslate" onchange="triggerTranslation(this.value)" aria-label="Select Language">
+                    <option value="en">Language: English</option>
+                    <option value="hi">Language: Hindi</option>
+                    <option value="pa">Language: Punjabi</option>
+                </select>
+                <button class="btn" onclick="openModal()">Report Item</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div>
+            <h1>LPU Campus Registry</h1>
+            <p>Official centralized tracking portal for Lovely Professional University belongings.</p>
+        </div>
+    </div>
+
+    <!-- Google Map Integration for LPU -->
+    <div class="map-wrapper">
+        <div class="map-card">
+            <div class="map-header">📍 LPU Campus Map & Popular Lost Zones</div>
+            <iframe 
+                class="map-container"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3410.7952458428135!2d75.7001405!3d31.2559567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a5f5e9c489cf3%3A0x4099a53baefc9413!2sLovely%20Professional%20University!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+
+    <!-- Search & Filter Toolbar -->
+    <div class="toolbar">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search by item name, location..." onkeyup="filterItems()">
+        <select id="categoryFilter" class="filter-select" onchange="filterItems()">
+            <option value="all">All Categories</option>
+            <option value="electronics">Electronics</option>
+            <option value="ids">IDs & Documents</option>
+            <option value="books">Books & Notebooks</option>
+            <option value="accessories">Clothing & Accessories</option>
+            <option value="others">Others</option>
+        </select>
+        <select id="statusFilter" class="filter-select" onchange="filterItems()">
+            <option value="all">All Status</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+        </select>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="container" id="itemsGrid"></div>
+
+    <!-- Report Modal -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Report Lost or Found Item</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="itemForm" onsubmit="addItem(event)">
+                <div class="form-group">
+                    <label>Status Type</label>
+                    <select id="itemStatus" class="form-control" required>
+                        <option value="lost">Lost Item</option>
+                        <option value="found">Found Item</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="itemCategory" class="form-control" required>
+                        <option value="electronics">Electronics</option>
+                        <option value="ids">IDs & Documents</option>
+                        <option value="books">Books & Notebooks</option>
+                        <option value="accessories">Clothing & Accessories</option>
+                        <option value="others">Others</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="itemName" class="form-control" placeholder="e.g., LPU ID Card, Dell Charger" required>
+                </div>
+                <div class="form-group">
+                    <label>Location on Campus</label>
+                    <input type="text" id="itemLocation" class="form-control" placeholder="e.g., Block 32, Shanti Devi Auditorium, Food Court" required>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="itemDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact / LPU Reg. No. / Email</label>
+                    <input type="text" id="itemContact" class="form-control" placeholder="e.g., 12100000 or name@lpu.in" required>
+                </div>
+                <button type="submit" class="btn full-width">Submit Report</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Google Translate Script -->
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,pa',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        function triggerTranslation(langCode) {
+            const googleCombo = document.querySelector('.goog-te-combo');
+            if (googleCombo) {
+                googleCombo.value = langCode;
+                googleCombo.dispatchEvent(new Event('change'));
+            }
+        }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- App Logic -->
+    <script>
+        let items = JSON.parse(localStorage.getItem('lpu_campus_items')) || [];
+
+        function renderItems(data = items) {
+            const grid = document.getElementById('itemsGrid');
+            grid.innerHTML = '';
+
+            if (data.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><h3>No items found</h3><p>Be the first to report a lost or found item on campus.</p></div>`;
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${item.image || 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&w=600&q=80'}" alt="${item.name}" class="card-img">
+                    <div class="card-body">
+                        <div class="badge-row">
+                            <span class="badge ${item.status}">${item.status.toUpperCase()}</span>
+                            <span class="badge category">${item.category}</span>
+                        </div>
+                        <h3 class="card-title">${item.name}</h3>
+                        <div class="card-meta">📍 ${item.location}</div>
+                        <div class="card-meta">📅 ${item.date}</div>
+                        <div class="card-footer">
+                            <span>Contact:</span>
+                            <span class="contact-info notranslate">${item.contact}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal() {
+            document.getElementById('reportModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('reportModal').style.display = 'none';
+        }
+
+        function addItem(e) {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                status: document.getElementById('itemStatus').value,
+                category: document.getElementById('itemCategory').value,
+                name: document.getElementById('itemName').value,
+                location: document.getElementById('itemLocation').value,
+                date: document.getElementById('itemDate').value,
+                contact: document.getElementById('itemContact').value
+            };
+
+            items.unshift(newItem);
+            localStorage.setItem('lpu_campus_items', JSON.stringify(items));
+            filterItems();
+            closeModal();
+            document.getElementById('itemForm').reset();
+        }
+
+        function filterItems() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const status = document.getElementById('statusFilter').value;
+
+            const filtered = items.filter(item => {
+                const matchesQuery = item.name.toLowerCase().includes(query) || item.location.toLowerCase().includes(query);
+                const matchesCategory = category === 'all' || item.category === category;
+                const matchesStatus = status === 'all' || item.status === status;
+                return matchesQuery && matchesCategory && matchesStatus;
+            });
+
+            renderItems(filtered);
+        }
+
+        renderItems();
+    </script>
+</body>
+</html>
